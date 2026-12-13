@@ -16,6 +16,7 @@
 
             <div class="flex items-center gap-4 text-sm">
                 <a href="{{ route('menu') }}">Menu</a>
+                <a href="{{ route('reservations.create') }}" class="hover:text-amber-700 transition">Book a table</a>
 
                 @auth
                     @if (auth()->user()->isAdmin())

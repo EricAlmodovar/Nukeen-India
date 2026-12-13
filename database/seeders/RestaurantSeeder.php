@@ -21,6 +21,7 @@ class RestaurantSeeder extends Seeder
             'phone' => '722652005',
             'email' => 'info@nukeenindia.pls',
             'opening_hours' => "Tue–Sat: 13:00–16:00, 20:00–23:30\nSun: 13:00–16:00\nMon: closed",
+            'closing_day' => 1,
         ]);
     }
 }

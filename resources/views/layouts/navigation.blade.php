@@ -15,6 +15,21 @@
                     <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                         {{ __('Dashboard') }}
                     </x-nav-link>
+
+                    @if (auth()->user()->isAdmin())
+                        <x-nav-link :href="route('admin.categories.index')"
+                            :active="request()->routeIs('admin.categories.*')">Categories</x-nav-link>
+                        <x-nav-link :href="route('admin.dishes.index')"
+                            :active="request()->routeIs('admin.dishes.*')">Dishes</x-nav-link>
+                        <x-nav-link :href="route('admin.tables.index')"
+                            :active="request()->routeIs('admin.tables.*')">Tables</x-nav-link>
+                        <x-nav-link :href="route('admin.shifts.index')"
+                            :active="request()->routeIs('admin.shifts.*')">Shifts</x-nav-link>
+                        <x-nav-link :href="route('admin.users.index')"
+                            :active="request()->routeIs('admin.users.*')">Users</x-nav-link>
+                        <x-nav-link :href="route('admin.restaurant.edit')"
+                            :active="request()->routeIs('admin.restaurant.*')">Settings</x-nav-link>
+                    @endif
                 </div>
             </div>
 
@@ -78,10 +93,6 @@
                 {{ __('Dashboard') }}
             </x-responsive-nav-link>
         </div>
-
-        <x-nav-link :href="route('admin.users.index')" :active="request()->routeIs('admin.users.*')">
-            Users
-        </x-nav-link>
 
         <!-- Responsive Settings Options -->
         <div class="pt-4 pb-1 border-t border-gray-200">
